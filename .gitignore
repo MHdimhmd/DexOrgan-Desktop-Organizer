@@ -1,0 +1,5 @@
+dist/
+demo/
+build.log
+tests.log
+*.exe
