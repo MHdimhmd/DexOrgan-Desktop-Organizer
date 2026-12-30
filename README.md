@@ -1,100 +1,50 @@
-# DexOrgan — Desktop Organizer 
+# DexOrgan — مرتب‌کنندهٔ دسکتاپ 1.5.5
 
-A C# / WinForms desktop application for Windows 10 and 11. The application is built using the C# compiler included with .NET Framework and does not require Visual Studio or any AI services.
+برنامهٔ C# / WinForms برای ویندوز ۱۰ و ۱۱. ساخت برنامه با کامپایلر C# همراه .NET Framework انجام می‌شود؛ وابستگی به Visual Studio یا سرویس هوش مصنوعی ندارد.
 
-## Getting Started
+## اجرا
+1. فایل ZIP را کامل استخراج کنید.
+2. `build.bat` را اجرا کنید تا `dist\DexOrgan.exe` ساخته شود.
+3. ابتدا `test-safe.bat` را اجرا کنید تا مرتب‌سازی روی دسکتاپ آزمایشی بررسی شود.
+4. سپس `run.bat` یا فایل EXE را اجرا کنید.
 
-1. Extract the ZIP archive completely.
-2. Run `build.bat` to build `dist\DexOrgan.exe`.
-3. Run `test-safe.bat` first to test the organization process using a test desktop environment.
-4. Launch `run.bat` or execute the generated EXE file.
+گزارش ساخت در `build.log` ذخیره می‌شود.
 
-Build logs are saved in `build.log`.
+## محدودهٔ مرتب‌سازی و نقطهٔ بازگشت
 
-## Desktop Icon Themes
+در صفحهٔ اصلی، بخش `Organization Folder` دقیقاً زیر دکمهٔ `START ACTION` قرار دارد و به‌صورت پیش‌فرض روی Desktop است. با `Browse` می‌توان مسیر دیگری انتخاب کرد؛ انتخاب ذخیره می‌شود و در اجرای بعدی هم باقی می‌ماند. اسکن فایل‌ها و رسانه‌ها و ساخت پوشه‌های مقصد در همان مسیر انتخاب‌شده انجام می‌شود. کشف میان‌برهای برنامه‌ها و بازی‌ها همچنان بر اساس Desktop انجام می‌شود.
 
-Use the `Desktop Icons` toggle on the main screen to enable or disable desktop icon customization. The small arrow next to it expands the detailed theme and category settings.
+بخش `Restore Point` در صفحهٔ اصلی امکان ساخت نقطهٔ بازگشت دستی را می‌دهد. DexOrgan همچنین پیش از هر اجرای `START ACTION` به‌صورت خودکار یک نقطهٔ بازگشت ثبت می‌کند. این نقطه مرز تاریخچهٔ جابه‌جایی فایل‌ها، رسانه‌ها، میان‌برهای برنامه‌ها و بازی‌ها را ذخیره می‌کند. گزینهٔ `RESTORE` عملیات ثبت‌شدهٔ DexOrgan پس از آن نقطه را به ترتیب معکوس بازمی‌گرداند و در صورت اشغال بودن مسیر اصلی یا تغییر فایل، از بازنویسی آن جلوگیری می‌کند. این قابلیت نسخهٔ پشتیبان کامل ویندوز یا کل دیسک نیست.
 
-Two coordinated icon themes are available:
+## پوستهٔ آیکون دسکتاپ
+در صفحهٔ اصلی، کلید `Desktop icons` را روشن/خاموش کن؛ فلش کوچک کنارش جزئیات پوسته و دسته‌ها را باز می‌کند. دو پوستهٔ هماهنگ **Aero Glass (Windows 7/8)** و **Minimal** وجود دارد. Aero Glass از لایه‌های آبی نیمه‌شفاف، لبه‌های براق، انعکاس نور و سایهٔ عمقی الهام‌گرفته از Aero ویندوز ۷/۸ استفاده می‌کند؛ Minimal کاملاً سیاه‌وسفید، تخت و خلوت است و هیچ گرادیان یا جلوهٔ شیشه‌ای ندارد. این انتخاب روی پوشه‌ها، This PC و هر دو حالت Empty و Full سطل زباله اثر می‌گذارد. رنگ آیکون‌های Minimal برای کنتراست با تصویر زمینه به سیاه یا سفید تغییر می‌کند. در Settings > Categories کنار هر دسته و زیردسته دکمهٔ `ICO+` برای واردکردن آیکون شخصی وجود دارد. در Applications و Games نیز از Manage > Add ICO برای دسته و از جزئیات هر برنامه دکمهٔ Add ICO برای همان برنامه استفاده کن. آیکون سفارشی برنامه‌ها ذخیره می‌شود؛ برای میان‌برهای `.lnk` و `.url` به خود میان‌بر هم اعمال می‌شود، ولی فایل اجرایی `.exe` تغییر داده نمی‌شود. آیکون‌های سیستمی با تنظیمات مخصوص کاربر فعلی اعمال می‌شوند و مقادیر قبلی برای بازگردانی نگهداری می‌شوند.
 
-- **Aero Glass (Windows 7/8):** Inspired by the classic Windows Aero visual style, featuring translucent blue glass layers, glossy edges, light reflections, and dimensional shadows.
-- **Minimal:** A clean, flat, monochrome black-and-white design with no gradients or glass effects.
+## مرتب‌سازی با یک دکمه
+تمام کارها از طریق یک دکمه انجام می‌شود: `START ACTION`. برنامه میان‌برهای برنامه‌ها و بازی‌ها، فایل‌های اجرایی مستقل و فایل‌های روی دسکتاپ را بررسی می‌کند و یک پیش‌نمایش یکپارچه نشان می‌دهد. تا زمان تأیید شما هیچ فایلی جابه‌جا نمی‌شود.
 
-The selected theme applies to desktop folders, This PC, and both Empty and Full Recycle Bin states. Minimal icons automatically switch between black and white to maintain contrast against the desktop wallpaper.
+- **برنامه‌ها و بازی‌ها:** میان‌برهای `.lnk` و `.url` پشتیبانی‌شده و فایل‌های مستقل `.exe` شناسایی و در دسته‌های جداگانه مرتب می‌شوند. پوشه‌های نصب برنامه‌ها اسکن نمی‌شوند.
+- **رسانه‌ها:** عکس‌هایی مثل JPG، PNG، AVIF، HEIC و RAW؛ ویدئوهایی مثل MP4، MKV، MTS و M2TS؛ فایل‌های صوتی مثل MP3، FLAC، OPUS و AIFF؛ زیرنویس‌ها، فایل‌های طراحی، مدل‌های سه‌بعدی و پروژه‌های تدوین صوت و ویدئو مقصد جدا دارند.
+- **برنامه‌نویسی:** کد منبع، فایل‌های پروژه و ابزار توسعه، DLL و کتابخانه‌ها، اسکریپت‌ها و فایل‌های پیکربندی جدا می‌شوند. پسوند `.ts` به‌عنوان TypeScript تشخیص داده می‌شود و با ویدئو اشتباه نمی‌شود.
+- **آفیس:** فایل‌های Word، Excel و PowerPoint، از جمله قالب‌های OpenDocument مانند `.ods` و `.odp`، دسته‌بندی می‌شوند.
+- **نصاب‌ها:** بسته‌هایی مانند `.msi`، `.msp`، `.appx` و `.msix` در `Applications\Installers` قرار می‌گیرند.
+- **فشرده‌سازی:** ZIP، RAR، 7Z و آرشیوهای چندپسوندی مانند `.tar.gz` و `.tar.zst` دسته‌بندی می‌شوند.
+- فایل‌های معمولی ناشناخته به `Folders\Other\Unknown Files` و پوشه‌های معمولی دسکتاپ به `Folders\My Folders` منتقل می‌شوند.
 
-Custom icons can be assigned individually:
+برنامه‌ها و بازی‌ها به‌صورت پیش‌فرض آیکون رنگی اصلی خودشان را حفظ می‌کنند؛ آیکون اختصاصی فقط وقتی اعمال می‌شود که کاربر خودش ICO انتخاب کند. فایل‌های اجرایی EXE هرگز دستکاری نمی‌شوند.
 
-- **Categories:** Use the `ICO+` button next to each category and subcategory under `Settings > Categories`.
-- **Applications and Games:** Use `Manage > Add ICO` for a category, or the individual `Add ICO` option in an application's details.
+## محدوده و ایمنی
+- فایل‌ها فقط در سطح اصلی دسکتاپ کاربر بررسی می‌شوند؛ داخل پوشه‌های شخصی و پروژه‌ها بازگشتی اسکن نمی‌شود.
+- میان‌برها و فایل‌های مستقل `.exe` دسکتاپ عمومی نیز در بخش برنامه‌ها و بازی‌ها شناسایی می‌شوند.
+- فایل‌های مخفی و سیستمی، لینک‌ها و placeholderهای ابریِ فقط‌آنلاین، و اجزای محافظت‌شدهٔ ویندوز مانند `.sys`، `.drv`، `.cpl` و `.efi` دست‌نخورده می‌مانند.
+- DLLهای مستقلی که مستقیماً روی دسکتاپ قرار دارند در `Programming\Libraries` دسته‌بندی می‌شوند. DLLهای وابسته به یک برنامه باید کنار فایل‌های همان برنامه و داخل پوشهٔ خودش باقی بمانند.
+- بدون تأیید شما چیزی جابه‌جا نمی‌شود. فایل موجود بازنویسی نمی‌شود و در صورت تداخل نام، نامی مانند `name (2).ext` ساخته می‌شود.
+- همهٔ انتقال‌ها برای بازگردانی و Undo ثبت می‌شوند. انتقال بین درایوها پس از کپی و بررسی SHA-256 نهایی می‌شود.
 
-Custom application icons are saved independently. For `.lnk` and `.url` shortcuts, the selected icon is also applied directly to the shortcut. Original `.exe` files are never modified.
+## داده‌ها و ارتقای تنظیمات
+تنظیمات، تاریخچه، آیکون‌ها و گزارش‌ها در `%APPDATA%\DexOrgan` نگهداری می‌شوند. تنظیمات پیکربندی به نسخهٔ ۳ ارتقا یافته و پوسته و وضعیت کلیدهای آیکون در آن ذخیره می‌شوند. فایل تنظیمات نسخهٔ ۱ هنگام اولین اجرا به نسخهٔ ۳ ارتقا می‌یابد و آیکون‌های سفارشی، وضعیت دسته‌ها و تنظیمات قبلی حفظ می‌شوند.
 
-System desktop icons use settings specific to the current Windows user. Previous registry values are backed up for restoration.
+## تست
+`tests\build_tests.bat` را اجرا کنید. تست‌ها شامل تشخیص فرمت‌های جدید رسانه، آرشیوهای چندپسوندی، DLL، ارتقای تنظیمات، جابه‌جایی امن، Undo و شناسایی برنامه‌ها و بازی‌ها هستند.
 
-## One-Button Organization
-
-All organization tasks are initiated through a single button: `START ACTION`.
-
-DexOrgan scans supported desktop application shortcuts, standalone executable files, and other desktop files, then generates one unified preview. No files are moved until the user explicitly confirms the operation.
-
-- **Applications and Games:** Supported `.lnk` and `.url` shortcuts, along with standalone `.exe` files, are identified and organized into separate categories. Application installation directories are not scanned.
-
-- **Media:** Photos such as JPG, PNG, AVIF, HEIC, and RAW; videos such as MP4, MKV, MTS, and M2TS; audio formats such as MP3, FLAC, OPUS, and AIFF; subtitles; design files; 3D models; and audio/video editing projects are assigned to dedicated destinations.
-
-- **Programming:** Source code, project files, development tools, DLLs and libraries, scripts, and configuration files are categorized separately. The `.ts` extension is recognized as TypeScript and is not misclassified as a video file.
-
-- **Office:** Word, Excel, and PowerPoint documents are organized, including OpenDocument formats such as `.ods` and `.odp`.
-
-- **Installers:** Packages such as `.msi`, `.msp`, `.appx`, and `.msix` are organized under `Applications\Installers`.
-
-- **Archives:** ZIP, RAR, 7Z, and multi-extension archives such as `.tar.gz` and `.tar.zst` are categorized.
-
-- Unknown regular files are moved to `Folders\Other\Unknown Files`.
-- Regular desktop folders are moved to `Folders\My Folders`.
-
-Applications and games retain their original colorful icons by default. Custom icons are only applied when explicitly selected by the user. Executable files are never modified.
-
-## Scope and Safety
-
-- Only files and folders at the top level of the current user's desktop are examined. Personal folders and project directories are not recursively scanned.
-- Application and game shortcuts, as well as standalone `.exe` files located directly on the desktop, are identified.
-- Hidden and system files, symbolic links, online-only cloud placeholders, and protected Windows components such as `.sys`, `.drv`, `.cpl`, and `.efi` files are left untouched.
-- Standalone DLL files located directly on the desktop are categorized under `Programming\Libraries`. DLL dependencies belonging to an application must remain alongside that application's files inside its own directory.
-- Nothing is moved without user confirmation.
-- Existing files are never overwritten. In case of a filename conflict, DexOrgan generates an alternative name such as `name (2).ext`.
-- All file movements are recorded to support restoration and Undo.
-- Cross-drive transfers are finalized only after copying and verifying the resulting file using SHA-256.
-
-## Data Storage and Settings Migration
-
-Settings, history, custom icons, and logs are stored in:
-
-`%APPDATA%\DexOrgan\`
-
-The configuration system has been upgraded to version 3. Icon themes and toggle states are stored in the configuration.
-
-Version 1 configuration files are automatically migrated to version 3 on the first launch. Existing custom icons, category states, and previous settings are preserved.
-
-## Tests
-
-Run:
-
-`tests\build_tests.bat`
-
-The test suite covers:
-
-- Detection of additional media formats.
-- Multi-extension archive recognition.
-- DLL classification.
-- Configuration migration.
-- Safe file movement.
-- Undo operations.
-- Application and game discovery.
-
-## Known Limitations
-
-The following features have not yet been implemented:
-
-- Start Menu shortcut discovery.
-- Application discovery through Windows Registry entries.
-- Recursive scanning of personal folders.
+## موارد پیاده‌سازی‌نشده
+شناسایی میان‌برهای Start Menu و رجیستری و اسکن بازگشتی پوشه‌های شخصی موجود.
